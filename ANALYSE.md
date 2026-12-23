@@ -78,7 +78,7 @@ Découverts au hold-out 2. Ils ont leur propre signature d'octets : ` mot⏎  mo
 | lamont hawkins | U-God | Misunderstood Mastermind |
 | elgin turner | Masta Killa | X-pert Bandit |
 
-Règle de comparaison : le nom en minuscules est comparé tel quel, sans trim. `Donald Glover`, `donald glover`, `DONALD GLOVER` et `robert diggs` déclenchent le cas spécial ; `"Donald Glover "`, `"Robert Diggs "` et `Donald McKinley Glover` passent par l'algorithme. Ces trois derniers étaient prédits justes. *Pieter Dom* (l'auteur, qui signe « Bittah Leader ») **n'est pas** un cas spécial : c'est simplement la sortie de l'algorithme pour son nom. *Darryl Hill* (Cappadonna) n'est pas dans la table.
+Règle de comparaison : le nom en minuscules est comparé tel quel, sans trim. `Donald Glover`, `donald glover`, `DONALD GLOVER` et `robert diggs` déclenchent le cas spécial ; `"Donald Glover "`, `"Robert Diggs "` et `Donald McKinley Glover` passent par l'algorithme. Ces trois derniers étaient prédits justes. L'auteur, qui signe « Bittah Leader », **n'est pas** un cas spécial : c'est simplement la sortie de l'algorithme pour son nom. *Darryl Hill* (Cappadonna) n'est pas dans la table.
 
 ## Établi / incertain
 
