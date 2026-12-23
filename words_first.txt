@@ -1,0 +1,50 @@
+# Liste reconstruite par boîte noire : 45 mots ; ligne k (hors commentaires) = indice k (rand(0, 44), 1er appel).
+# Complétude : 45/45 indices observés, aucun indice manquant.
+# Chaque indice est confirmé par au moins 2 graines distinctes (141 observations, cas spéciaux exclus).
+# Le site sert ’ comme l'octet 0x92 (Windows-1252) ; il est écrit ici en U+2019.
+# Format servi : 'mot\n' (mots lus avec leur fin de ligne, voir ANALYSE.md).
+Bittah
+Tha
+Mad
+Master
+Dynamic
+E-ratic
+Wacko
+Fearless
+Misunderstood
+Quiet
+Pesty
+Gentlemen
+Profound
+Respected
+Amateur
+Shriekin’
+Lucky
+Phantom
+Smilin’
+Thunderous
+Tuff
+Scratchin’
+Drunken
+X-cessive
+X-pert
+Zexy
+Ruff
+Intellectual
+Unlucky
+Vizual
+Foolish
+Midnight
+Mighty
+Violent
+Vulgar
+Crazy
+Annoyin’
+Arrogant
+B-loved
+Sarkastik
+Insane
+Irate
+Wicked
+Lazy-assed
+Amazing

@@ -1,0 +1,35 @@
+83 observations, 38 distinct first words, 36 distinct last words
+score | first (score,N,conflicts,splits) | last (score,N,conflicts,splits) | hypothesis
+    0 | (0, 45, 0, 0) | (0, 40, 0, 0) | glibc_rand(wsum_i1) rand(0,N-1) first=draw1 last=draw2
+   43 | (43, 284, 4, 39) | (0, 40, 0, 0) | glibc_rand(wsum_i1) rand(0,N-1) first=draw3 last=draw2
+   45 | (0, 45, 0, 0) | (45, 299, 4, 41) | glibc_rand(wsum_i1) rand(0,N-1) first=draw1 last=draw3
+   77 | (37, 135, 9, 28) | (40, 193, 7, 33) | glibc_rand(wsum_rev) rand(0,N-1) first=draw1 last=draw2
+   82 | (37, 135, 9, 28) | (45, 283, 3, 42) | glibc_rand(wsum_rev) rand(0,N-1) first=draw1 last=draw3
+   83 | (43, 283, 3, 40) | (40, 193, 7, 33) | glibc_rand(wsum_rev) rand(0,N-1) first=draw3 last=draw2
+   84 | (42, 271, 2, 40) | (42, 271, 1, 41) | wsum_i2 mod N
+   84 | (39, 277, 2, 37) | (45, 296, 3, 42) | glibc_rand(wsum_rev) rand()%N first=draw2 last=draw1
+   85 | (44, 230, 6, 38) | (41, 285, 3, 38) | mt_rand_php5bug(wsum_i1) rand()%N first=draw2 last=draw1
+   85 | (44, 233, 6, 38) | (41, 285, 3, 38) | mt_rand_php5bug(wsum_i1) rand()%N first=draw3 last=draw1
+   85 | (39, 277, 2, 37) | (46, 293, 5, 41) | glibc_rand(wsum_rev) rand()%N first=draw2 last=draw3
+   86 | (41, 278, 1, 40) | (45, 248, 4, 41) | mt_rand_fixed(wsum_i1) rand()%N first=draw1 last=draw2
+   86 | (41, 278, 1, 40) | (45, 295, 5, 40) | mt_rand_fixed(wsum_i1) rand()%N first=draw1 last=draw3
+   86 | (42, 291, 4, 38) | (44, 286, 3, 41) | mt_rand_php5bug(wsum_i2) rand(0,N-1) first=draw1 last=draw2
+   86 | (42, 260, 3, 39) | (44, 300, 4, 40) | mt_rand_php5bug(wsum_rev) rand()%N first=draw3 last=draw1
+...
+best of family 'glibc_rand': score 0  glibc_rand(wsum_i1) rand(0,N-1) first=draw1 last=draw2
+best of family 'wsum_i2 mod N': score 84  wsum_i2 mod N
+best of family 'mt_rand_php5bug': score 85  mt_rand_php5bug(wsum_i1) rand()%N first=draw2 last=draw1
+best of family 'mt_rand_fixed': score 86  mt_rand_fixed(wsum_i1) rand()%N first=draw1 last=draw2
+best of family 'wsum_i1 mod N': score 87  wsum_i1 mod N
+best of family 'wsum_rev mod N': score 87  wsum_rev mod N
+best of family 'crc32 mod N': score 92  crc32 mod N
+best of family 'sum mod N': score 94  sum mod N
+best of family 'md5_lo32 mod N': score 94  md5_lo32 mod N
+best of family 'crc32_signed mod N': score 95  crc32_signed mod N
+best of family 'wsum_i0 mod N': score 97  wsum_i0 mod N
+best of family 'md5_hi32 mod N': score 98  md5_hi32 mod N
+best of family 'half2_sum mod N': score 111  half2_sum mod N
+best of family 'length mod N': score 116  length mod N
+best of family 'half1_sum mod N': score 123  half1_sum mod N
+best of family 'first_char mod N': score 132  first_char mod N
+best of family 'last_char mod N': score 132  last_char mod N

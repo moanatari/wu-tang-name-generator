@@ -1,0 +1,45 @@
+# Liste reconstruite par boîte noire : 40 mots ; ligne k (hors commentaires) = indice k (rand(0, 39), 2e appel).
+# Complétude : 40/40 indices observés, aucun indice manquant.
+# Chaque indice est confirmé par au moins 2 graines distinctes (141 observations, cas spéciaux exclus).
+# Le site sert ’ comme l'octet 0x92 (Windows-1252) ; il est écrit ici en U+2019.
+# Format servi : 'mot\n' (mots lus avec leur fin de ligne, voir ANALYSE.md).
+Madman
+Genius
+Hunter
+Killah
+Professional
+Artist
+Dreamer
+Observer
+Bastard
+Wizard
+Swami
+Wanderer
+Assassin
+Bandit
+Leader
+Ambassador
+Warrior
+Menace
+Worlock
+Conqueror
+Lover
+Magician
+Desperado
+Specialist
+Mercenary
+Ninja
+Contender
+Mastermind
+Demon
+Watcher
+Destroyer
+Beggar
+Commander
+Dominator
+Overlord
+Samurai
+Knight
+Pupil
+Prophet
+Criminal

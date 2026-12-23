@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+# Copies des pages de mess.be, gardées en local (les réponses utiles sont dans results.jsonl)
+raw/
+raw0/

@@ -1,0 +1,56 @@
+{
+ "frozen_at": "2026-12-09T16:43:18",
+ "model": "wu_name.py",
+ "predictions": [
+  {
+   "input": "robert diggs",
+   "predicted": "The RZA",
+   "predicted_hex": "205468650a2020525a410a"
+  },
+  {
+   "input": "Robert Diggs ",
+   "predicted": "Mighty Destroyer",
+   "predicted_hex": "4d69676874790a2044657374726f7965720a"
+  },
+  {
+   "input": "Darryl Hill",
+   "predicted": "Respected Desperado",
+   "predicted_hex": "5265737065637465640a2044657370657261646f0a"
+  },
+  {
+   "input": "aq",
+   "predicted": "Violent Knight",
+   "predicted_hex": "56696f6c656e740a204b6e696768740a"
+  },
+  {
+   "input": "Simone de Beauvoir",
+   "predicted": "X-pert Killah",
+   "predicted_hex": "582d706572740a204b696c6c61680a"
+  },
+  {
+   "input": "Albert Camus",
+   "predicted": "Irate Destroyer",
+   "predicted_hex": "49726174650a2044657374726f7965720a"
+  },
+  {
+   "input": "Hedy Lamarr",
+   "predicted": "B-loved Mastermind",
+   "predicted_hex": "422d6c6f7665640a204d61737465726d696e640a"
+  },
+  {
+   "input": "Katherine Johnson",
+   "predicted": "X-cessive Worlock",
+   "predicted_hex": "582d636573736976650a20576f726c6f636b0a"
+  },
+  {
+   "input": "Fela Kuti",
+   "predicted": "Vulgar Pupil",
+   "predicted_hex": "56756c6761720a20507570696c0a"
+  },
+  {
+   "input": "Miyazaki Hayao",
+   "predicted": "Intellectual Ninja",
+   "predicted_hex": "496e74656c6c65637475616c0a204e696e6a610a"
+  }
+ ]
+}

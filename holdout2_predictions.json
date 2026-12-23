@@ -1,0 +1,231 @@
+{
+ "frozen_at": "2026-12-09T16:40:29",
+ "trained_on": 115,
+ "model": "glibc srand(sum((i+1)*ord(c)) of strtolower(name)); rand(0,44); rand(0,39)",
+ "predictions": [
+  {
+   "input": "gzz",
+   "seed": 713,
+   "i_first": 0,
+   "i_last": 20,
+   "first": "Bittah",
+   "last": "Lover"
+  },
+  {
+   "input": "wz",
+   "seed": 363,
+   "i_first": 3,
+   "i_last": 37,
+   "first": "Master",
+   "last": "Pupil"
+  },
+  {
+   "input": "au",
+   "seed": 331,
+   "i_first": 4,
+   "i_last": 8,
+   "first": "Dynamic",
+   "last": "Bastard"
+  },
+  {
+   "input": "bh",
+   "seed": 306,
+   "i_first": 6,
+   "i_last": 15,
+   "first": "Wacko",
+   "last": "Ambassador"
+  },
+  {
+   "input": "abm",
+   "seed": 620,
+   "i_first": 7,
+   "i_last": 3,
+   "first": "Fearless",
+   "last": "Killah"
+  },
+  {
+   "input": "aabh",
+   "seed": 1001,
+   "i_first": 9,
+   "i_last": 38,
+   "first": "Quiet",
+   "last": "Prophet"
+  },
+  {
+   "input": "pzz",
+   "seed": 722,
+   "i_first": 10,
+   "i_last": 28,
+   "first": "Pesty",
+   "last": "Demon"
+  },
+  {
+   "input": "am",
+   "seed": 315,
+   "i_first": 16,
+   "i_last": 3,
+   "first": "Lucky",
+   "last": "Killah"
+  },
+  {
+   "input": "ad",
+   "seed": 297,
+   "i_first": 18,
+   "i_last": 26,
+   "first": "Smilin’",
+   "last": "Contender"
+  },
+  {
+   "input": "al",
+   "seed": 313,
+   "i_first": 29,
+   "i_last": 10,
+   "first": "Vizual",
+   "last": "Swami"
+  },
+  {
+   "input": "aj",
+   "seed": 309,
+   "i_first": 32,
+   "i_last": 24,
+   "first": "Mighty",
+   "last": "Mercenary"
+  },
+  {
+   "input": "bd",
+   "seed": 298,
+   "i_first": 35,
+   "i_last": 23,
+   "first": "Crazy",
+   "last": "Specialist"
+  },
+  {
+   "input": "aamz",
+   "seed": 1106,
+   "i_first": 38,
+   "i_last": 33,
+   "first": "B-loved",
+   "last": "Dominator"
+  },
+  {
+   "input": "avzz",
+   "seed": 1187,
+   "i_first": 39,
+   "i_last": 32,
+   "first": "Sarkastik",
+   "last": "Commander"
+  },
+  {
+   "input": "donald glover",
+   "seed": 9302,
+   "i_first": 5,
+   "i_last": 36,
+   "first": "E-ratic",
+   "last": "Knight"
+  },
+  {
+   "input": "DONALD GLOVER",
+   "seed": 9302,
+   "i_first": 5,
+   "i_last": 36,
+   "first": "E-ratic",
+   "last": "Knight"
+  },
+  {
+   "input": "Donald Glover ",
+   "seed": 9750,
+   "i_first": 30,
+   "i_last": 18,
+   "first": "Foolish",
+   "last": "Worlock"
+  },
+  {
+   "input": "Donald McKinley Glover",
+   "seed": 25650,
+   "i_first": 18,
+   "i_last": 14,
+   "first": "Smilin’",
+   "last": "Leader"
+  },
+  {
+   "input": "Robert Diggs",
+   "seed": 7812,
+   "i_first": 6,
+   "i_last": 17,
+   "first": "Wacko",
+   "last": "Menace"
+  },
+  {
+   "input": "Gary Grice",
+   "seed": 5440,
+   "i_first": 25,
+   "i_last": 24,
+   "first": "Zexy",
+   "last": "Mercenary"
+  },
+  {
+   "input": "Russell Jones",
+   "seed": 9299,
+   "i_first": 2,
+   "i_last": 6,
+   "first": "Mad",
+   "last": "Dreamer"
+  },
+  {
+   "input": "Clifford Smith",
+   "seed": 10673,
+   "i_first": 20,
+   "i_last": 9,
+   "first": "Tuff",
+   "last": "Wizard"
+  },
+  {
+   "input": "Corey Woods",
+   "seed": 6849,
+   "i_first": 23,
+   "i_last": 25,
+   "first": "X-cessive",
+   "last": "Ninja"
+  },
+  {
+   "input": "Dennis Coles",
+   "seed": 7873,
+   "i_first": 22,
+   "i_last": 24,
+   "first": "Drunken",
+   "last": "Mercenary"
+  },
+  {
+   "input": "Jason Hunter",
+   "seed": 8124,
+   "i_first": 43,
+   "i_last": 12,
+   "first": "Lazy-assed",
+   "last": "Assassin"
+  },
+  {
+   "input": "Lamont Hawkins",
+   "seed": 10915,
+   "i_first": 8,
+   "i_last": 27,
+   "first": "Misunderstood",
+   "last": "Mastermind"
+  },
+  {
+   "input": "Elgin Turner",
+   "seed": 8141,
+   "i_first": 24,
+   "i_last": 13,
+   "first": "X-pert",
+   "last": "Bandit"
+  },
+  {
+   "input": "Pieter Dom",
+   "seed": 5391,
+   "i_first": 0,
+   "i_last": 14,
+   "first": "Bittah",
+   "last": "Leader"
+  }
+ ]
+}

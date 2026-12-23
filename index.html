@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wu-Tang Name Generator</title>
+<meta name="description" content="Clone fidèle du Wu-Tang Name Generator de mess.be (2002), calculé dans le navigateur.">
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; background: #111; color: #eee; margin: 0; padding: 1rem;
+         min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  main { background: #1c1c1c; border: 2px solid #f2c200; border-radius: 12px; padding: 2rem;
+         max-width: 34rem; width: 100%; text-align: center; }
+  h1 { color: #f2c200; margin-top: 0; font-size: 1.6rem; letter-spacing: .05em; }
+  label { display: block; margin-bottom: .5rem; }
+  input { font: inherit; font-size: 1.1rem; padding: .6rem .7rem; width: 100%; border-radius: 6px;
+          border: 1px solid #777; background: #000; color: #fff; }
+  button { font: inherit; font-size: 1.1rem; font-weight: bold; padding: .6rem 1.2rem; margin-top: .8rem;
+           border: 0; border-radius: 6px; background: #f2c200; color: #000; cursor: pointer; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  #result { margin-top: 1.8rem; line-height: 1.6; overflow-wrap: anywhere; }
+  #echo { white-space: pre-wrap; font-weight: bold; }
+  #wuname { display: block; font-size: 2rem; font-weight: bold; line-height: 1.2; color: #f2c200; margin-top: .4rem; }
+  footer { margin-top: 1.8rem; font-size: .85rem; color: #aaa; }
+  a { color: #f2c200; }
+</style>
+</head>
+<body>
+<main>
+  <h1>WU-TANG NAME GENERATOR</h1>
+  <form id="form">
+    <label for="realname">Ton nom complet</label>
+    <input type="text" id="realname" autocomplete="off" autofocus>
+    <button type="submit">Enter the Wu-Tang</button>
+  </form>
+  <div id="result" aria-live="polite" hidden>
+    <span id="echo"></span> from this day forward<br>you will also be known as
+    <span id="wuname"></span>
+  </div>
+  <footer>
+    Clone du <a href="http://www.mess.be/inickgenwuname.php">générateur de mess.be</a> (2002).
+    Tout est calculé dans ton navigateur : le nom saisi n'est envoyé nulle part.<br>
+    <a href="https://github.com/moanatari/wu-tang-name-generator">Code source et analyse</a>
+  </footer>
+</main>
+<script>
+// Portage de wu_name.py (voir ANALYSE.md). tests/test_index_html.py vérifie que les deux concordent.
+const FIRST_WORDS = [
+  "Bittah", "Tha", "Mad", "Master", "Dynamic", "E-ratic", "Wacko", "Fearless", "Misunderstood",
+  "Quiet", "Pesty", "Gentlemen", "Profound", "Respected", "Amateur", "Shriekin’", "Lucky",
+  "Phantom", "Smilin’", "Thunderous", "Tuff", "Scratchin’", "Drunken", "X-cessive", "X-pert",
+  "Zexy", "Ruff", "Intellectual", "Unlucky", "Vizual", "Foolish", "Midnight", "Mighty",
+  "Violent", "Vulgar", "Crazy", "Annoyin’", "Arrogant", "B-loved", "Sarkastik", "Insane",
+  "Irate", "Wicked", "Lazy-assed", "Amazing"
+];
+const LAST_WORDS = [
+  "Madman", "Genius", "Hunter", "Killah", "Professional", "Artist", "Dreamer", "Observer",
+  "Bastard", "Wizard", "Swami", "Wanderer", "Assassin", "Bandit", "Leader", "Ambassador",
+  "Warrior", "Menace", "Worlock", "Conqueror", "Lover", "Magician", "Desperado", "Specialist",
+  "Mercenary", "Ninja", "Contender", "Mastermind", "Demon", "Watcher", "Destroyer", "Beggar",
+  "Commander", "Dominator", "Overlord", "Samurai", "Knight", "Pupil", "Prophet", "Criminal"
+];
+// Réponses codées en dur sur le site : nom en minuscules, comparaison exacte (sans trim).
+const SPECIAL_CASES = new Map(Object.entries({
+  "donald glover": "Childish Gambino",
+  "robert diggs": "The RZA",
+  "gary grice": "GZA",
+  "russell jones": "Ol’ Dirty Bastard",
+  "clifford smith": "Method Man",
+  "corey woods": "Raekwon",
+  "dennis coles": "Ghostface Killah",
+  "jason hunter": "Inspectah Deck",
+  "lamont hawkins": "U-God",
+  "elgin turner": "Masta Killa",
+}));
+
+// srandom(seed) puis random() de la glibc, comme srand()/rand() de PHP 5 sous Linux.
+function glibcRandom(seed) {
+  let word = (seed >>> 0 || 1) | 0;
+  const r = [word >>> 0];
+  for (let i = 0; i < 30; i++) {
+    const hi = Math.trunc(word / 127773);
+    word = 16807 * (word - hi * 127773) - 2836 * hi;
+    if (word < 0) word += 2147483647;
+    r.push(word >>> 0);
+  }
+  let f = 3, b = 0;
+  const next = () => {
+    r[f] = (r[f] + r[b]) >>> 0;
+    const value = r[f] >>> 1;
+    f = (f + 1) % 31;
+    b = (b + 1) % 31;
+    return value;
+  };
+  for (let i = 0; i < 310; i++) next();   // srandom() jette 310 tirages
+  return next;
+}
+
+function wuName(realName) {
+  // strtolower() de PHP en locale C : seules les lettres ASCII changent
+  const name = realName.replace(/[A-Z]/g, c => c.toLowerCase());
+  const special = SPECIAL_CASES.get(name);
+  if (special) return special;
+  let seed = 0;
+  new TextEncoder().encode(name).forEach((byte, i) => { seed += (i + 1) * byte; });
+  const next = glibcRandom(seed);
+  const pick = words => words[Math.floor(words.length * (next() / 2147483648))];
+  const first = pick(FIRST_WORDS);
+  return first + " " + pick(LAST_WORDS);
+}
+
+document.getElementById("form").addEventListener("submit", event => {
+  event.preventDefault();
+  const name = document.getElementById("realname").value;
+  document.getElementById("echo").textContent = name;
+  document.getElementById("wuname").textContent = wuName(name);
+  document.getElementById("result").hidden = false;
+});
+</script>
+</body>
+</html>
