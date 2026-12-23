@@ -28,4 +28,4 @@ Les tests de `index.html` ont besoin de Chromium ; ils sont ignorés s'il est ab
 
 Le code de ce dépôt est sous [licence MIT](LICENSE).
 
-Le générateur original est le [Wu-Tang Name Generator](http://www.mess.be/inickgenwuname.php) de [mess.be](http://www.mess.be/) (2002), par Pieter Dom. L'idée, les listes de mots et les pages du site reproduites dans `tests/fixtures/` viennent de mess.be et ne sont pas couvertes par cette licence. Ce projet n'est affilié ni à mess.be ni au Wu-Tang Clan.
+Le générateur original est le [Wu-Tang Name Generator](http://www.mess.be/inickgenwuname.php) de [mess.be](http://www.mess.be/) (2002), signé « Bittah Leader ». L'idée, les listes de mots et les pages du site reproduites dans `tests/fixtures/` viennent de mess.be et ne sont pas couvertes par cette licence. Ce projet n'est affilié ni à mess.be ni au Wu-Tang Clan.
