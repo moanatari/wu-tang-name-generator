@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wu-Tang Name Generator</title>
 <meta name="description" content="Clone fidèle du Wu-Tang Name Generator de mess.be (2002), calculé dans le navigateur.">
+<!-- Aperçu social : le même pour tous les liens, car le nom partagé (après le #) n'est jamais transmis au serveur. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Wu-Tang Name Generator">
+<meta property="og:description" content="Entre ton nom complet et découvre ton nom Wu-Tang.">
+<meta property="og:url" content="https://moanatari.github.io/wu-tang-name-generator/">
+<meta property="og:image" content="https://moanatari.github.io/wu-tang-name-generator/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Wu-Tang Name Generator : et toi, quel est ton nom Wu-Tang ?">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   * { box-sizing: border-box; }
   body { font-family: system-ui, sans-serif; background: #111; color: #eee; margin: 0; padding: 1rem;
@@ -21,6 +32,9 @@
   #result { margin-top: 1.8rem; line-height: 1.6; overflow-wrap: anywhere; }
   #echo { white-space: pre-wrap; font-weight: bold; }
   #wuname { display: block; font-size: 2rem; font-weight: bold; line-height: 1.2; color: #f2c200; margin-top: .4rem; }
+  #share textarea { font: inherit; font-size: .9rem; width: 100%; margin-top: .8rem; padding: .6rem .7rem;
+                    border-radius: 6px; border: 1px solid #777; background: #000; color: #fff; }
+  #copystatus { margin: .5rem 0 0; min-height: 1.5em; }
   footer { margin-top: 1.8rem; font-size: .85rem; color: #aaa; }
   a { color: #f2c200; }
 </style>
@@ -37,9 +51,15 @@
     <span id="echo"></span> from this day forward<br>you will also be known as
     <span id="wuname"></span>
   </div>
+  <div id="share" hidden>
+    <button type="button" id="copy">Copier le résultat et son lien</button>
+    <p id="copystatus" role="status"></p>
+    <textarea id="copytext" rows="4" readonly aria-label="Résultat et lien à copier" hidden></textarea>
+  </div>
   <footer>
     Clone du <a href="http://www.mess.be/inickgenwuname.php">générateur de mess.be</a> (2002).
-    Tout est calculé dans ton navigateur : le nom saisi n'est envoyé nulle part.<br>
+    Tout est calculé dans ton navigateur : la page n'envoie le nom saisi nulle part.
+    Le lien à partager, lui, contient ce nom : toute personne qui a le lien peut le lire.<br>
     <a href="https://github.com/moanatari/wu-tang-name-generator">Code source et analyse</a>
   </footer>
 </main>
@@ -109,13 +129,55 @@ function wuName(realName) {
   return first + " " + pick(LAST_WORDS);
 }
 
-document.getElementById("form").addEventListener("submit", event => {
+const $ = id => document.getElementById(id);
+
+function show(name) {
+  $("echo").textContent = name;
+  $("wuname").textContent = wuName(name);
+  $("copystatus").textContent = "";
+  $("copytext").hidden = true;
+  $("result").hidden = $("share").hidden = false;
+}
+
+// Le nom voyage après le # : le navigateur ne transmet pas cette partie de l'adresse au serveur.
+function shareLink(name) {
+  // . _ * - sont encodés aussi : en fin de lien, les messageries les coupent souvent (« Sammy Davis Jr. »)
+  const query = new URLSearchParams({ nom: name }).toString()
+    .replace(/^nom=/, "")
+    .replace(/[._*-]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+  return location.href.split(/[?#]/)[0] + "#nom=" + query;
+}
+
+function openSharedResult() {
+  const name = new URLSearchParams(location.hash.slice(1)).get("nom");
+  if (name !== null) show(name);
+}
+
+$("form").addEventListener("submit", event => {
   event.preventDefault();
-  const name = document.getElementById("realname").value;
-  document.getElementById("echo").textContent = name;
-  document.getElementById("wuname").textContent = wuName(name);
-  document.getElementById("result").hidden = false;
+  // L'adresse d'un lien reçu ne correspond plus au résultat affiché
+  if (location.hash) history.replaceState(null, "", location.href.split("#")[0]);
+  show($("realname").value);
 });
+
+$("copy").addEventListener("click", async () => {
+  const name = $("echo").textContent;
+  const text = `${name} from this day forward you will also be known as ${$("wuname").textContent}\n${shareLink(name)}`;
+  try {
+    await navigator.clipboard.writeText(text);
+    $("copytext").hidden = true;
+    $("copystatus").textContent = "Copié !";
+  } catch {
+    // Presse-papiers absent ou refusé : le texte est affiché, déjà sélectionné
+    $("copytext").value = text;
+    $("copytext").hidden = false;
+    $("copytext").select();
+    $("copystatus").textContent = "Copie automatique impossible : copie le texte ci-dessous.";
+  }
+});
+
+window.addEventListener("hashchange", openSharedResult);
+openSharedResult();
 </script>
 </body>
 </html>
